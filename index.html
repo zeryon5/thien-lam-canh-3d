@@ -1637,12 +1637,12 @@ $('#btnStart').onclick = (event) => {
     P.grounded = true;
     snapCam = true;
     live = true;
-    $('#start').style.display = 'none';
+    $('#start').style.setProperty('display', 'none', 'important');
     $('#pw').value = '';
     $('#pw2').value = '';
   } catch (err) {
     live = false;
-    $('#start').style.display = '';
+    $('#start').style.setProperty('display', 'block', 'important');
     $('#pw').value = enteredPassword;
     setErr('Không thể khởi tạo nhân vật: ' + (err && err.message ? err.message : String(err)));
     console.error('TLC critical game start error:', err);
