@@ -441,7 +441,7 @@ html,body,#stage,#start.lg{position:fixed!important;inset:0!important;width:100v
 #start.lg>.lg-side{height:68%!important;top:18%!important}
 }
 
-</style>
+\n/* Fix: hide the confirmation-password row reliably in login mode, including iOS Safari. */\n#start.lg .lg-card #pw2Wrap[hidden]{display:none!important}\n</style>
 </head>
 <body>
 <div id="stage">
@@ -1581,7 +1581,8 @@ function setErr(t, ok) { const e = $('#err'); e.textContent = t; e.style.color =
 function setMode(m) {
   authMode = m;
   $('#tabIn').classList.toggle('on', m === 'in'); $('#tabUp').classList.toggle('on', m === 'up');
-  $('#pw2Wrap').style.display = m === 'up' ? 'flex' : 'none';
+  $('#pw2Wrap').hidden = (m !== 'up');
+  $('#pw2Wrap').style.setProperty('display', m === 'up' ? 'flex' : 'none', 'important');
   document.querySelector('.lg-card').classList.toggle('reg', m === 'up');
   $('#btnStart').textContent = m === 'up' ? 'ĐĂNG KÝ ›››' : 'ĐĂNG NHẬP ›››';
   setErr('');
@@ -1594,8 +1595,10 @@ function authOk() {
   if (authMode === 'up') {
     if ($('#pw2').value !== p) { setErr('Mật khẩu nhập lại không khớp.'); return false; }
     if (db[u]) { setErr('Tài khoản đã tồn tại. Hãy đăng nhập.'); return false; }
-    db[u] = hashPw(p); saveAccs(db); setMode('in');
-    setErr('Đăng ký thành công. Hãy đăng nhập.', true);
+    db[u] = hashPw(p); saveAccs(db);
+    $('#pw').value = ''; $('#pw2').value = '';
+    setMode('in');
+    setErr('Đăng ký thành công. Hãy nhập lại mật khẩu để đăng nhập.', true);
     return false;
   }
   if (!db[u]) { setErr('Tài khoản không tồn tại. Hãy đăng ký.'); return false; }
