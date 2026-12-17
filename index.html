@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Thiên Lam Cảnh 3D</title>
 <meta name="claude:search" content="Thiên Lam Cảnh 3D là game nhập vai góc nhìn thứ ba chạy trên trình duyệt, màn hình ngang 16:9, có nhân vật bộ xương với animation đi, chạy, nhảy, tấn công, né tránh. Thế giới mở gồm rừng, thành phố, núi, hang băng và sa mạc, có NPC giao nhiệm vụ, quái theo khu vực, bản đồ thu nhỏ, bản đồ thế giới và dịch chuyển. Skin tóc, mặt, trang phục, vũ khí, cánh và thú cưỡi chia năm độ hiếm.">
 <style>
@@ -1608,6 +1608,26 @@ fit();
 applySkin();
 P.hp = maxHP(); P.mp = maxMP();
 requestAnimationFrame(now => { last = now; frame(now); });
+</script>
+
+<script>
+/* Mobile zoom lock: prevent accidental double-tap and pinch zoom while keeping game controls usable. */
+(function () {
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', function (event) {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 320 && event.cancelable) event.preventDefault();
+    lastTouchEnd = now;
+  }, { passive: false });
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+      if (event.cancelable) event.preventDefault();
+    }, { passive: false });
+  });
+  document.addEventListener('dblclick', function (event) {
+    if (event.cancelable) event.preventDefault();
+  }, { passive: false });
+})();
 </script>
 </body>
 </html>
