@@ -1615,29 +1615,43 @@ $('#eye').onclick = () => { const p = $('#pw'); p.type = p.type === 'password' ?
 document.querySelectorAll('[data-soc]').forEach(b => b.onclick = () => setErr('Đăng nhập bằng ' + b.dataset.soc + ' cần kết nối máy chủ xác thực.'));
 $('#forgot').onclick = e => { e.preventDefault(); setErr('Khôi phục mật khẩu cần máy chủ và email, chưa bật ở bản thử nghiệm.'); };
 document.querySelectorAll('[data-side]').forEach(b => b.onclick = () => setErr(b.dataset.side + ': sẽ được bổ sung cùng máy chủ.'));
-$('#btnStart').onclick = () => {
+$('#btnStart').onclick = (event) => {
+  if (event) event.preventDefault();
   const enteredPassword = $('#pw').value;
   if (!authOk()) return;
+
   const name = ($('#nm').value || '').trim().slice(0, 14) || 'Lam Khách';
+  // Khởi tạo trạng thái chơi trước; các hiệu ứng trang trí không được phép
+  // làm hỏng đăng nhập hoặc đưa người chơi quay lại màn hình tài khoản.
   try {
-    S.name = name; saveS();
-    applySkin();
-    P.x = spawnPos.x; P.z = spawnPos.z; P.y = H(P.x, P.z);
-    P.hp = maxHP(); P.mp = maxMP();
+    S.name = name;
+    saveS();
+    P.x = spawnPos.x;
+    P.z = spawnPos.z;
+    P.y = H(P.x, P.z);
+    P.hp = maxHP();
+    P.mp = maxMP();
     P.mounted = false;
+    P.dead = false;
+    P.vy = 0;
+    P.grounded = true;
     snapCam = true;
     live = true;
     $('#start').style.display = 'none';
-    $('#pw').value = ''; $('#pw2').value = '';
-    burst(P.x, P.y + 1, P.z, '#facc15', 30);
-    toast('Đăng nhập thành công. Chào mừng đến Thiên Lam Cảnh!');
+    $('#pw').value = '';
+    $('#pw2').value = '';
   } catch (err) {
     live = false;
     $('#start').style.display = '';
     $('#pw').value = enteredPassword;
-    setErr('Mật khẩu đúng nhưng game chưa khởi tạo được. Hãy tải lại trang và thử lại.');
-    console.error('TLC game start error:', err);
+    setErr('Không thể khởi tạo nhân vật: ' + (err && err.message ? err.message : String(err)));
+    console.error('TLC critical game start error:', err);
+    return;
   }
+
+  try { applySkin(); } catch (err) { console.error('TLC skin init:', err); }
+  try { burst(P.x, P.y + 1, P.z, '#facc15', 30); } catch (err) { console.error('TLC effect init:', err); }
+  try { toast('Đăng nhập thành công. Chào mừng đến Thiên Lam Cảnh!'); } catch (err) { console.error('TLC toast:', err); }
 };
 
 setQuality(1);
