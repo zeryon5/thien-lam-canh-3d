@@ -151,6 +151,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:ui-sa
 #start.lg .lg-soc button:nth-child(4){left:72.6%}
 #rot{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#06080f;text-align:center;padding:20px}
 @media (orientation:portrait){#rot{display:flex}}
+#rot{background:#000!important;color:#fff!important;gap:26px!important}
+#rot .rot-art{display:block;width:min(78vw,480px);height:auto;max-height:38vh}
+#rot .rot-instruction{font-size:clamp(16px,2.4vw,24px);line-height:1.35;text-align:center}
+@media(max-width:700px) and (orientation:portrait){#rot .rot-art{width:min(78vw,420px);max-height:34vh}#rot .rot-instruction{font-size:clamp(16px,4.2vw,21px)}}
 
 
 /* THIEN LAM CANH - functional full-screen login UI */
@@ -529,7 +533,21 @@ html,body,#stage,#start.lg{position:fixed!important;inset:0!important;width:100v
     <div class="lg-age"><b>18+</b><span>Dành cho người chơi<br>từ 18 tuổi trở lên</span></div>
   </div>
 
-  <div id="rot"><div style="font-size:42px">📱↻</div><div>Xoay ngang thiết bị để chơi ở tỉ lệ 16:9.</div></div>
+  <div id="rot">
+    <svg class="rot-art" viewBox="0 0 480 240" role="img" aria-label="Minh họa xoay điện thoại sang ngang">
+      <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M275 57 C238 25 193 14 147 18"/>
+        <path d="M148 18 L153 0 M148 18 L169 10"/>
+        <g transform="rotate(7 240 120)">
+          <rect x="125" y="72" width="230" height="112" rx="25"/>
+          <path d="M145 100 L145 153 M335 100 L335 153"/>
+        </g>
+        <path d="M205 199 C242 230 287 239 333 230"/>
+        <path d="M333 230 L316 218 M333 230 L325 210"/>
+      </g>
+    </svg>
+    <div class="rot-instruction">Xoay ngang thiết bị để chơi ở tỉ lệ 16:9.</div>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
