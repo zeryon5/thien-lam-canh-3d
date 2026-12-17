@@ -1604,7 +1604,7 @@ function authOk() {
   if (!db[u]) { setErr('Tài khoản không tồn tại. Hãy đăng ký.'); return false; }
   if (db[u] !== hashPw(p)) { setErr('Sai mật khẩu.'); return false; }
   try { if ($('#remember').checked) localStorage.setItem('tlc_user', u); else localStorage.removeItem('tlc_user'); } catch (e) {}
-  $('#pw').value = ''; $('#pw2').value = '';
+  // Giữ nguyên mật khẩu cho đến khi màn hình game khởi tạo thành công.
   return true;
 }
 try { const ru = localStorage.getItem('tlc_user'); if (ru) $('#nm').value = ru; } catch (e) {}
@@ -1615,18 +1615,29 @@ $('#eye').onclick = () => { const p = $('#pw'); p.type = p.type === 'password' ?
 document.querySelectorAll('[data-soc]').forEach(b => b.onclick = () => setErr('Đăng nhập bằng ' + b.dataset.soc + ' cần kết nối máy chủ xác thực.'));
 $('#forgot').onclick = e => { e.preventDefault(); setErr('Khôi phục mật khẩu cần máy chủ và email, chưa bật ở bản thử nghiệm.'); };
 document.querySelectorAll('[data-side]').forEach(b => b.onclick = () => setErr(b.dataset.side + ': sẽ được bổ sung cùng máy chủ.'));
-$('#btnStart').onclick = () => { if (!authOk()) return;
+$('#btnStart').onclick = () => {
+  const enteredPassword = $('#pw').value;
+  if (!authOk()) return;
   const name = ($('#nm').value || '').trim().slice(0, 14) || 'Lam Khách';
-  S.name = name; saveS();
-  applySkin();
-  P.x = spawnPos.x; P.z = spawnPos.z; P.y = H(P.x, P.z);
-  P.hp = maxHP(); P.mp = maxMP();
-  P.mounted = false;
-  snapCam = true;
-  $('#start').style.display = 'none';
-  live = true;
-  burst(P.x, P.y + 1, P.z, '#facc15', 30);
-  toast('Hồng Nguyệt đã lên. Hạ Lang Rừng để bắt đầu.');
+  try {
+    S.name = name; saveS();
+    applySkin();
+    P.x = spawnPos.x; P.z = spawnPos.z; P.y = H(P.x, P.z);
+    P.hp = maxHP(); P.mp = maxMP();
+    P.mounted = false;
+    snapCam = true;
+    live = true;
+    $('#start').style.display = 'none';
+    $('#pw').value = ''; $('#pw2').value = '';
+    burst(P.x, P.y + 1, P.z, '#facc15', 30);
+    toast('Đăng nhập thành công. Chào mừng đến Thiên Lam Cảnh!');
+  } catch (err) {
+    live = false;
+    $('#start').style.display = '';
+    $('#pw').value = enteredPassword;
+    setErr('Mật khẩu đúng nhưng game chưa khởi tạo được. Hãy tải lại trang và thử lại.');
+    console.error('TLC game start error:', err);
+  }
 };
 
 setQuality(1);
